@@ -597,12 +597,13 @@ window.TRIPLE_MOON={
   },
   "channels": {
     "interviews": "https://www.youtube.com/@djshawndawg/streams",
-    "witchcraft": "https://witchcrafttv.online/",
+    "witchcraft": "https://witchcrafttv.online/witchcraft-tv",
     "raven": "https://www.youtube.com/@SelenaGreenfield/streams"
   },
   "witchcraft": {
-    "officialUrl": "https://witchcrafttv.online/",
-    "embedUrl": null
+    "officialUrl": "https://witchcrafttv.online/witchcraft-tv",
+    "embedUrl": null,
+    "networkUrl": "https://strimm.com/HaroldCarter"
   },
   "channelIds": {
     "raven": "UCOANyCAo_bTWXyMW9tYs7TA"
