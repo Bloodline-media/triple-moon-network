@@ -2,12 +2,14 @@
 window.TRIPLE_MOON={
   "programs": [
     {
-      "title": "Hood Wrestlemania — Thermal Shock",
+      "title": "HOOD WRESTLEMANIA PODCAST W/ THERMAL SHOCK",
       "category": "interviews",
       "type": "youtube",
       "source": "qv8Ru9K505Q",
       "live": false,
-      "duration": "PT1H6M57S"
+      "duration": "PT1H6M57S",
+      "publishedAt": "2026-12-08T13:22:33Z",
+      "thumbnail": "https://i.ytimg.com/vi/qv8Ru9K505Q/sddefault.jpg"
     },
     {
       "title": "So, Cissie Graham Lynch and Senate",
@@ -18,12 +20,14 @@ window.TRIPLE_MOON={
       "duration": "PT25M58S"
     },
     {
-      "title": "Hood Wrestlemania — Devil Dog Diablo",
+      "title": "HOOD WRESTLEMANIA PODCAST W/ DEVIL DOG DIABLO",
       "category": "interviews",
       "type": "youtube",
       "source": "O2TsWVlxH0E",
       "live": false,
-      "duration": "PT58M26S"
+      "duration": "PT58M26S",
+      "publishedAt": "2026-12-06T13:26:00Z",
+      "thumbnail": "https://i.ytimg.com/vi/O2TsWVlxH0E/maxresdefault.jpg"
     },
     {
       "title": "LIVE TAROT",
@@ -34,12 +38,14 @@ window.TRIPLE_MOON={
       "duration": "PT30M40S"
     },
     {
-      "title": "Hood Wrestlemania — Mr. Krystal",
+      "title": "HOOD WRESTLEMANIA PODCAST W/ MR KRYSTAL",
       "category": "interviews",
       "type": "youtube",
       "source": "XOvLaZvsHu0",
       "live": false,
-      "duration": "PT58M15S"
+      "duration": "PT58M15S",
+      "publishedAt": "2026-12-01T21:29:19Z",
+      "thumbnail": "https://i.ytimg.com/vi/XOvLaZvsHu0/maxresdefault.jpg"
     },
     {
       "title": "Breaking the Old Limira",
@@ -66,12 +72,14 @@ window.TRIPLE_MOON={
       "duration": "PT55M12S"
     },
     {
-      "title": "Hood Wrestlemania — Lazarus Black interview",
+      "title": "HOOD WRESTLEMANIA PODCAST:LAZARUS BLACK INTERVIEW",
       "category": "interviews",
       "type": "youtube",
       "source": "5l0wm50gfQQ",
       "live": false,
-      "duration": "PT37M58S"
+      "duration": "PT37M58S",
+      "publishedAt": "2026-11-15T14:25:16Z",
+      "thumbnail": "https://i.ytimg.com/vi/5l0wm50gfQQ/maxresdefault.jpg"
     },
     {
       "title": "Shamanism, animal spirits and assuming the roles",
@@ -82,12 +90,14 @@ window.TRIPLE_MOON={
       "duration": "PT1H13M9S"
     },
     {
-      "title": "Hood Wrestlemania — Slowmoney",
+      "title": "HOOD WRESTLEMANIA PODCAST FEATURE SLOWMONEY",
       "category": "interviews",
       "type": "youtube",
       "source": "2h3m4Nl3Dm4",
       "live": false,
-      "duration": "PT26M57S"
+      "duration": "PT26M57S",
+      "publishedAt": "2026-11-14T12:42:14Z",
+      "thumbnail": "https://i.ytimg.com/vi/2h3m4Nl3Dm4/maxresdefault.jpg"
     },
     {
       "title": "Pagan Community Notes Week of December ((2026) (January 3rd 2027)",
@@ -98,12 +108,14 @@ window.TRIPLE_MOON={
       "duration": "PT47M56S"
     },
     {
-      "title": "Hood Wrestlemania — Bill LeBeaux",
+      "title": "HOOD WRESTLEMANIA PODCAST W/ BILL LEBEAUX",
       "category": "interviews",
       "type": "youtube",
       "source": "U8WyxeSe7W8",
       "live": false,
-      "duration": "PT1H5M2S"
+      "duration": "PT1H5M2S",
+      "publishedAt": "2026-11-11T13:22:05Z",
+      "thumbnail": "https://i.ytimg.com/vi/U8WyxeSe7W8/maxresdefault.jpg"
     },
     {
       "title": "Congress does some overhauling, here we go again",
@@ -114,12 +126,14 @@ window.TRIPLE_MOON={
       "duration": "PT47M41S"
     },
     {
-      "title": "Hood Wrestlemania — Victor Guerrero",
+      "title": "HOOD WRESTLEMANIA PODCAST  FEATURE  VICTOR GUERRERO",
       "category": "interviews",
       "type": "youtube",
       "source": "BcT6HAVQih0",
       "live": false,
-      "duration": "PT1H1M23S"
+      "duration": "PT1H1M23S",
+      "publishedAt": "2026-11-10T13:11:12Z",
+      "thumbnail": "https://i.ytimg.com/vi/BcT6HAVQih0/maxresdefault.jpg"
     },
     {
       "title": "The Spirits of Place",
@@ -162,12 +176,14 @@ window.TRIPLE_MOON={
       "duration": "PT31M56S"
     },
     {
-      "title": "Hood Wrestlemania — Blaise interview",
+      "title": "HOOD WRESTLEMANIA PODCAST INTERVIEW WITH ASHFALL WRESTLING CHAMPION BLAISE",
       "category": "interviews",
       "type": "youtube",
       "source": "dXzpuw8d_3c",
       "live": false,
-      "duration": "PT1H17M3S"
+      "duration": "PT1H17M3S",
+      "publishedAt": "2026-10-29T15:37:40Z",
+      "thumbnail": "https://i.ytimg.com/vi/dXzpuw8d_3c/maxresdefault.jpg"
     },
     {
       "title": "Turkey drops the nuke on Magic",
