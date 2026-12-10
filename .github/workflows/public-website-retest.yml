@@ -1,0 +1,35 @@
+name: Public website button and visit counter retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/public-website-retest.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Test live responsive pages and visitor counter
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict'),{chromium}=require('playwright');
+          (async()=>{const browser=await chromium.launch();const base='https://bloodline-media.github.io/triple-moon-network/';try{
+          for(const width of [390,1280]){
+            const context=await browser.newContext({viewport:{width,height:900}});
+            await context.addInitScript(()=>{try{sessionStorage.setItem('site-visit-triple_moon','1')}catch{}});
+            const p=await context.newPage();
+            await p.goto(base,{waitUntil:'domcontentloaded',timeout:30000});
+            await p.waitForFunction(()=>/^\d[\d,]*$/.test(document.querySelector('#website-visit-total')?.textContent||''),{},{timeout:25000});
+            console.log('PASS live counter read '+width+'px: '+await p.locator('#website-visit-total').textContent());
+            for(const id of ['nerve-djs','dj-league','dj-marvelous','dj-manchild','radio','tv','interviews']){const a=p.locator('nav a[href="#'+id+'"]').first();await a.click();assert.equal(new URL(p.url()).hash,'#'+id);assert(await p.locator('#'+id).count())}await p.locator('#stop-tv').click();assert.equal(await p.locator('#signal').textContent(),'STANDBY');await p.locator('#interviews [data-filter="interviews"]').click();assert(!(await p.locator('#stop-tv').isDisabled()));await p.locator('#stop-tv').click();for(const id of ['dj-marvelous','dj-manchild']){const im=p.locator('#'+id+' img').first();await im.scrollIntoViewIfNeeded();await p.waitForFunction(id=>document.querySelector('#'+id+' img').naturalWidth>0,id,{timeout:15000})}
+            console.log('PASS public button/navigation checks '+width+'px');
+            assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow');
+            await context.close();
+          }
+          }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)})
+          JS
