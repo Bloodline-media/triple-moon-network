@@ -1,0 +1,54 @@
+name: Live social image verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/radio-logo.jpg'
+      - '.github/workflows/live-sharing-preview.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check deployed social metadata and public JPEG
+        env:
+          SITE_URL: 'https://bloodline-media.github.io/triple-moon-network/'
+          EXPECTED_IMAGE: 'https://bloodline-media.github.io/triple-moon-network/assets/radio-logo.jpg'
+        run: |
+          python3 - <<'PY'
+          import os, time, urllib.request
+          from html.parser import HTMLParser
+          class Tags(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.meta={}
+              def handle_starttag(self, tag, attrs):
+                  if tag=='meta':
+                      a=dict(attrs)
+                      if a.get('property') or a.get('name'):
+                          self.meta[a.get('property') or a.get('name')]=a.get('content')
+          def fetch(url):
+              req=urllib.request.Request(url, headers={'User-Agent':'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)'})
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  return r.read(), r.headers.get_content_type(), r.geturl()
+          for attempt in range(12):
+              try:
+                  page, typ, final=fetch(os.environ['SITE_URL'])
+                  tags=Tags(); tags.feed(page.decode('utf-8'))
+                  img=tags.meta.get('og:image')
+                  assert img==os.environ['EXPECTED_IMAGE'], f'Live og:image not updated: {img}'
+                  assert tags.meta.get('twitter:image')==img, 'Twitter image differs'
+                  data, typ, final=fetch(img)
+                  assert typ=='image/jpeg', f'Unexpected content type: {typ}'
+                  assert data.startswith(b'\xff\xd8') and data.endswith(b'\xff\xd9'), 'Invalid JPEG'
+                  assert len(data)>1000, 'Image unusually small'
+                  print(f'PASS live public page and JPEG: {img}, {len(data)} bytes, {typ}')
+                  break
+              except Exception as e:
+                  print(f'Attempt {attempt+1}: {e}',flush=True)
+                  if attempt==11: raise
+                  time.sleep(10)
+          PY
