@@ -14,7 +14,7 @@ jobs:
     name: Static website validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           node --check programming.js
           node --check assets/network.js
@@ -51,7 +51,7 @@ jobs:
     name: ClamAV malware scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y clamav clamav-freshclam
@@ -65,7 +65,7 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript
