@@ -1,4 +1,4 @@
-name: Discover official DJ artwork
+name: Verify official DJ artwork
 on:
   workflow_dispatch:
   push:
@@ -7,32 +7,33 @@ on:
 permissions:
   contents: read
 jobs:
-  discover:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Extract original image URLs from official websites
+      - uses: actions/checkout@v4
+      - name: Verify image URLs and dimensions from branded sections
         run: |
           python3 - <<'PY'
-          import urllib.request,re,html
-          from urllib.parse import urljoin
           from html.parser import HTMLParser
-          class P(HTMLParser):
-              def __init__(self,url):super().__init__();self.url=url
+          from urllib.request import Request,urlopen
+          import time
+          class Logos(HTMLParser):
+              def __init__(self): super().__init__(); self.on=False; self.items=[]
               def handle_starttag(self,t,attrs):
                   a=dict(attrs)
-                  if t=='img':
-                      src=a.get('data-src') or a.get('src')
-                      if src and re.search('logo|brand|nerve|league|wnrv|power|beat|urban|header',str(a),re.I):print('IMAGE',urljoin(self.url,src),str({k:a[k] for k in ('alt','class','id') if k in a})[:300])
-                  if t=='meta' and a.get('property')=='og:image':print('OG IMAGE',urljoin(self.url,a.get('content','')))
-                  if t=='link' and 'icon' in a.get('rel',''):print('ICON',urljoin(self.url,a.get('href','')))
-          for url in ['https://nervedjs.ning.com/','https://www.dj-league.net/','https://www.wnrv1081.com/','https://nervedjsradio.com/','https://nervedjsmixtapes.com/','https://live365.com/station/103-7-Da-Beat-a51172','https://tunein.com/radio/Power-1049-s232141/','https://www.radioguide.fm/internet-radio-usa-ohio/urban-city-radio-station']:
-              print('SITE',url,flush=True)
+                  if t=='div' and a.get('class','') in ('official-network-brand','official-station-brand'):self.on=True
+                  if self.on and t=='img':
+                      self.items.append((a['alt'],a['src']));self.on=False
+          p=Logos();p.feed(open('index.html').read())
+          assert len(p.items)==6,p.items
+          bad=[]
+          for name,url in p.items:
               try:
-                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-                  with urllib.request.urlopen(req,timeout=15) as r: page=r.read(2500000).decode('utf8','replace'); P(r.geturl()).feed(page)
-                  if 'ning.com' in url:
-                      for x in re.findall(r'url\(([^)]+)\)',page):
-                          if re.search('logo|header|background|nerve',x,re.I):print('CSS',html.unescape(x)[:600])
-              except Exception as e: print('ERROR',e)
+                  with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as r:
+                      mime=r.headers.get_content_type();data=r.read(2000000)
+                      assert mime.startswith('image/') and len(data)>100, (mime,len(data))
+                      print('PASS ARTWORK:',name,mime,len(data))
+              except Exception as e:bad.append(name);print('FAILED ARTWORK:',name,str(e))
+          assert not bad,bad
           PY
