@@ -603,7 +603,8 @@ window.TRIPLE_MOON={
   "witchcraft": {
     "officialUrl": "https://witchcrafttv.online/witchcraft-tv",
     "embedUrl": null,
-    "networkUrl": "https://strimm.com/HaroldCarter"
+    "networkUrl": "https://strimm.com/HaroldCarter",
+    "embedStatus": "Owner-authorized Strimm web player required"
   },
   "channelIds": {
     "raven": "UCOANyCAo_bTWXyMW9tYs7TA"
