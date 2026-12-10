@@ -1,0 +1,62 @@
+name: Nerve radio live playback check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nerve-radio-playback.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test actual embedded audio, not just page availability
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+            const url='https://bloodline-media.github.io/triple-moon-network/';
+            const entries=[
+              ['Nerve DJs Radio','Nerve DJs Radio TuneIn player'],
+              ['WNRV Power 108.1','WNRV Power 108.1 official Radio.co player'],
+              ['103.7 Da Beat','103.7 Da Beat Live365 player'],
+              ['Power 104.9 WTSX','Power 104.9 WTSX TuneIn player'],
+              ['Urban City Radio Station','Urban City Radio Station player']
+            ];
+            let failures=0;
+            await Promise.all(entries.map(async ([name,title])=>{
+              const page=await browser.newPage();
+              try{
+                await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+                const el=page.locator('#nerve-radio iframe[title="'+title+'"]');
+                await el.scrollIntoViewIfNeeded({timeout:20000});
+                const handle=await el.elementHandle();
+                const frame=await handle.contentFrame();
+                if(!frame)throw Error('No embedded frame');
+                await frame.waitForLoadState('domcontentloaded',{timeout:20000});
+                for(const f of [frame,...frame.childFrames()]){
+                  const controls=f.locator('button[aria-label*="play" i],button[title*="play" i],[role=button][aria-label*="play" i],button:has-text("Play")');
+                  for(const c of await controls.all()){if(await c.isVisible()){await c.click({timeout:4000}).catch(()=>{});break}}
+                  await f.evaluate(()=>document.querySelectorAll('audio').forEach(a=>{if(a.paused)a.play().catch(()=>{})})).catch(()=>{});
+                }
+                const read=async()=>{let out=[];for(const f of [frame,...frame.childFrames()]){try{out.push(...await f.evaluate(()=>Array.from(document.querySelectorAll('audio,video')).map(a=>({src:a.currentSrc,time:a.currentTime,paused:a.paused,ready:a.readyState,muted:a.muted,volume:a.volume}))))}catch{}}return out};
+                let pass=false,last=[];
+                for(let i=0;i<10;i++){
+                  const before=await read();await page.waitForTimeout(3000);last=await read();
+                  if(last.some(a=>a.ready>=2&&!a.paused&&!a.muted&&a.volume>0&&before.some(b=>b.src===a.src&&a.time-b.time>0.5))){pass=true;break}
+                }
+                if(!pass)throw Error('Audio clock advancement not confirmed; media state '+JSON.stringify(last).slice(0,350));
+                console.log('PASS PLAYBACK: '+name+' — media clock advanced with audio enabled');
+              }catch(e){failures++;console.log('UNVERIFIED PLAYBACK: '+name+' — '+e.message.split('\n')[0])}
+              finally{await page.close()}
+            }));
+            await browser.close();if(failures)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
