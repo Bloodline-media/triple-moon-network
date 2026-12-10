@@ -1,4 +1,4 @@
-/* Public replay catalog. Witchcraft TV uses its official website only. */
+/* Public replay catalog. Witchcraft TV uses its original Strimm embed from the owner-provided Netlify export. */
 window.TRIPLE_MOON={
   "programs": [
     {
@@ -597,14 +597,14 @@ window.TRIPLE_MOON={
   },
   "channels": {
     "interviews": "https://www.youtube.com/@djshawndawg/streams",
-    "witchcraft": "https://witchcrafttv.online/witchcraft-tv",
+    "witchcraft": "https://witchcrafttv.online/",
     "raven": "https://www.youtube.com/@SelenaGreenfield/streams"
   },
   "witchcraft": {
-    "officialUrl": "https://witchcrafttv.online/witchcraft-tv",
-    "embedUrl": null,
+    "officialUrl": "https://witchcrafttv.online/",
+    "embedUrl": "https://iframe.strimm.com/HaroldCarter/WitchcraftTV?guideMode=fixed;&keepGuideOpened=false&slot=T52520#double-https://witchcrafttv.online",
     "networkUrl": "https://strimm.com/HaroldCarter",
-    "embedStatus": "Owner-authorized Strimm web player required"
+    "embedStatus": "Original Strimm embed recovered from owner-provided Netlify archive; browser playback requires verification"
   },
   "channelIds": {
     "raven": "UCOANyCAo_bTWXyMW9tYs7TA"

@@ -22,3 +22,6 @@ Rev. Raven's independent YouTube channel: https://www.youtube.com/@SelenaGreenfi
 
 ## Witchcraft TV web player
 The Roku channel does not itself supply a browser player URL. Harold must authorize https://bloodline-media.github.io/triple-moon-network/ in Strimm Website Embed Settings and supply the generated embed code or an authorized browser-compatible stream. Do not bypass domain restrictions or infer a private stream address. Until then, display the official site and Strimm links and an explicit pending status, not a blank iframe. If the owner provides a script embed, integrate it according to Strimm instructions rather than treating it as an iframe URL.
+
+## Recovered original Netlify player
+The owner-provided triple-moon-radio-website.zip contains the original iframe.strimm.com/HaroldCarter/WitchcraftTV player. Its exact src, query, fragment, playback permissions and referrer policy are preserved in programming.js and the main-TV player. The iframe load event is not proof of video playback. Verify on the deployed GitHub Pages domain; the streaming provider can still restrict embedding or autoplay. No access restrictions are bypassed. The Live365 embed in the archive matches the current station embed. Rev. Raven remains independent.
