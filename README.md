@@ -12,3 +12,8 @@ In programming.js add authorized program objects: {title:'actual title',category
 Add the real title, description, purchaseUrl and optional coverUrl to book. Review interview and Witchcraft TV schedule before launch. No fictitious book or video links.
 ## Security
 No personal profile, account secrets or payment data. A separate temple portal is linked. GitHub authentication controls publishing; this public site does not contain an admin login.
+
+## Search indexing
+Canonical homepage: https://bloodline-media.github.io/triple-moon-network/
+Sitemap: https://bloodline-media.github.io/triple-moon-network/sitemap.xml
+Use Google Search Console URL-prefix property for the exact project URL, verify ownership with Google's HTML file or meta tag, submit sitemap.xml, and request indexing. Use Bing Webmaster Tools to submit the same sitemap. GitHub project Pages serves robots.txt under the project path; only a host-root robots.txt governs crawling. No host-root repository was modified. Sitemap submission and search-engine inclusion are not guaranteed by this code change.
