@@ -1,4 +1,4 @@
-/* Public, authorized program sources only. Upcoming events are not replay entries. */
+/* Public, authorized program sources only. Upcoming events are not replay entries. Witchcraft TV uses its own website, never YouTube replays. */
 window.TRIPLE_MOON={
   "programs": [
     {
@@ -8,13 +8,6 @@ window.TRIPLE_MOON={
       "source": "qv8Ru9K505Q",
       "live": false,
       "duration": "PT1H6M57S"
-    },
-    {
-      "title": "Witchcraft TV — Lone Wolf Show: Ari Freeman",
-      "category": "witchcraft",
-      "type": "youtube",
-      "source": "H1rTYc4X77A",
-      "live": false
     },
     {
       "title": "Hood Wrestlemania — Devil Dog Diablo",
@@ -204,6 +197,11 @@ window.TRIPLE_MOON={
   },
   "channels": {
     "interviews": "https://www.youtube.com/@djshawndawg/streams",
-    "witchcraft": "https://www.youtube.com/channel/UC0ebQVf9OMBF4JrWTkwbltA"
+    "witchcraft": "https://witchcrafttv.online/",
+    "raven": null
+  },
+  "witchcraft": {
+    "officialUrl": "https://witchcrafttv.online/",
+    "embedUrl": null
   }
 };
