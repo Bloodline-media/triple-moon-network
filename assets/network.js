@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),conf=window.TRIPLE_MOON||{};
 const node=(tag,value)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e};
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:null}catch{return null}};
 const youtubeId=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{11}$/.test(s);
-const categoryNames={interviews:'Hood Wrestlemania',witchcraft:'Witchcraft TV',raven:'Rev. Raven',special:'Special programming'};
+const categoryNames={interviews:'Hood Wrestlemania',raven:'Rev. Raven',special:'Special programming'};
 const all=(conf.programs||[]).filter(p=>p&&typeof p.title==='string'&&Object.hasOwn(categoryNames,p.category)&&(p.type==='youtube'?youtubeId(p.source):p.type==='mp4'&&safe(p.source)));
 let queue=[],idx=-1,epoch=0,failedSet=new Set(),player=null,watchdog=null,advanceTimer=null,retryTimer=null,ytPromise=null,stopped=false,soundOn=false;
 const status=t=>{$('tv-status').textContent=t};
@@ -29,7 +29,7 @@ $('stop-tv').onclick=()=>{stopped=true;standby('Television stopped. Press Watch 
 $('next-tv').onclick=()=>{failedSet.clear();next()};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('screen').requestFullscreen)await $('screen').requestFullscreen();else{const v=$('video-slot').querySelector('video');if(v?.webkitEnterFullscreen)v.webkitEnterFullscreen();else status('Use fullscreen in the embedded video player on this device.')}}catch{status('Use the fullscreen button inside the video player.')}};
 document.querySelectorAll('[data-filter]').forEach(b=>{const list=all.filter(p=>p.category===b.dataset.filter);b.disabled=!list.length;b.onclick=()=>start(b.dataset.filter)});
-for(const p of all){const box=$({witchcraft:'witch-list',interviews:'interview-list',raven:'raven-list'}[p.category]||'');if(!box)continue;const b=node('button',p.title);b.type='button';b.onclick=()=>start(p.category,p);box.append(b)}
+for(const p of all){const box=$({interviews:'interview-list',raven:'raven-list'}[p.category]||'');if(!box)continue;const b=node('button',p.title);b.type='button';b.onclick=()=>start(p.category,p);box.append(b)}
 if(all.some(p=>p.category==='raven'))$('raven-state').textContent='Rev. Raven’s independent YouTube archive.';
 const ravenUrl=safe(conf.channels?.raven);if(ravenUrl&&/^https:\/\/(www\.)?youtube\.com\//i.test(ravenUrl)){$('raven-channel').href=ravenUrl;$('raven-channel').hidden=false;$('raven-state').textContent='Rev. Raven’s official YouTube channel.'}
 $('open-witchcraft').onclick=()=>{const viewer=$('witchcraft-viewer'),slot=$('witchcraft-frame-slot');if(!slot.children.length){const f=node('iframe');f.title='Official Witchcraft TV website';f.src=safe(conf.witchcraft?.embedUrl)||'https://witchcrafttv.online/';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';slot.append(f)}viewer.hidden=false;viewer.scrollIntoView({behavior:'smooth',block:'start'})};
