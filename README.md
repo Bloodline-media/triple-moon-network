@@ -1,1 +1,14 @@
-# triple-moon-network
+# Triple Moon Radio & Television Network
+Public website under Bloodline Entertainment & Media Group. No temple member data or secrets belong in this repository.
+## Publish
+Enable Settings > Pages > Deploy from a branch > main > /(root). GitHub Pages is free for public repositories.
+## Original artwork
+Upload the assets from the previously prepared Triple_Moon_Network_Upgrade.zip to assets/ (masthead.webp, guardian-left.webp, guardian-right.webp, radio.webp, hood.webp, witchcraft.webp). Responsive vector/CSS fallbacks are included until the original binary assets are uploaded. No claim is made that the fallback exactly reproduces the approved image.
+## Radio
+Live365 station a37882 embed pattern is included; confirm with the official Listen > Embeds player code and test audio. The station-profile link is a fallback. Browsers can require a play gesture.
+## Television
+In programming.js add authorized program objects: {title:'actual title',category:'witchcraft'|'interviews'|'special',type:'youtube'|'mp4'|'hls',source:'approved YouTube ID or HTTPS media URL',live:false}. Native HLS support varies. Continuous viewer-side rotation starts after Watch TV and is not a server-side synchronized channel. No video IDs have been confirmed, so the screen honestly shows standby. Do not rebroadcast third-party wrestling footage or private temple worship. Set live:true only for actual live feeds.
+## Book and schedule
+Add the real title, description, purchaseUrl and optional coverUrl to book. Review interview and Witchcraft TV schedule before launch. No fictitious book or video links.
+## Security
+No personal profile, account secrets or payment data. A separate temple portal is linked. GitHub authentication controls publishing; this public site does not contain an admin login.
