@@ -5,7 +5,7 @@ const node=(tag,value)=>{const e=document.createElement(tag);if(value!==undefine
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:null}catch{return null}};
 const youtubeId=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{11}$/.test(s);
 const categoryNames={interviews:'Hood Wrestlemania',special:'Special programming'};
-const all=(conf.programs||[]).filter(p=>p&&typeof p.title==='string'&&Object.hasOwn(categoryNames,p.category)&&(p.type==='youtube'?youtubeId(p.source):p.type==='mp4'&&safe(p.source)));
+const all=(conf.programs||[]).filter(p=>p&&typeof p.title==='string'&&Object.prototype.hasOwnProperty.call(categoryNames,p.category)&&(p.type==='youtube'?youtubeId(p.source):p.type==='mp4'&&safe(p.source)));
 let queue=[],idx=-1,epoch=0,failedSet=new Set(),player=null,watchdog=null,advanceTimer=null,retryTimer=null,ytPromise=null,stopped=false,soundOn=false;
 const status=t=>{$('tv-status').textContent=t};
 const signal=(t,live=false)=>{$('signal').textContent=t;$('signal').classList.toggle('live',live)};
@@ -24,7 +24,7 @@ youtube().then(YT=>{if(token!==epoch)return;player=new YT.Player(f,{events:{onRe
 }else{const v=node('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.muted=!soundOn;v.src=safe(p.source);v.onplaying=active;v.onended=ended;v.onerror=()=>failure(token,p);$('video-slot').append(v);v.play().catch(()=>{if(token===epoch){signal('READY');status('Press play in the video player.')}})}
 }
 function start(category,first,withSound=true,scroll=true){$('channel-rotation').setAttribute('aria-pressed',category?'false':'true');stopped=false;soundOn=withSound;queue=category?all.filter(p=>p.category===category):all.slice();idx=first?queue.indexOf(first)-1:-1;failedSet.clear();next();if(scroll)$('tv').scrollIntoView({behavior:'smooth',block:'start'})}
-$('start-tv').onclick=()=>{soundOn=true;if(player&&idx>=0&&!stopped){try{player.unMute();player.playVideo();status('Resuming television with sound.');return}catch{}}const v=$('video-slot').querySelector('video');if(v&&!stopped){v.muted=false;v.play().catch(()=>{});return}if(idx>=0&&queue.length&&!stopped){play(queue[idx]);return}start()};
+$('start-tv').onclick=()=>{soundOn=true;if(player&&idx>=0&&!stopped){try{player.unMute();player.playVideo();status('Resuming television with sound.');return}catch{}}const v=$('video-slot').querySelector('video');if(v&&!stopped){v.muted=false;v.play().catch(()=>{});return}if(idx>=0&&queue.length&&!stopped){const frame=$('current-tv-frame');if(frame){status('Press Play inside the video to resume.');return}play(queue[idx]);return}start()};
 $('stop-tv').onclick=()=>{stopped=true;standby('Television stopped. Press Watch TV to restart.')};
 $('next-tv').onclick=()=>{failedSet.clear();next()};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('screen').requestFullscreen)await $('screen').requestFullscreen();else{const v=$('video-slot').querySelector('video');if(v?.webkitEnterFullscreen)v.webkitEnterFullscreen();else status('Use fullscreen in the embedded video player on this device.')}}catch{status('Use the fullscreen button inside the video player.')}};
