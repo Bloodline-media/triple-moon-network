@@ -4,7 +4,7 @@ const id=s=>document.getElementById(s);
 const live=id('radio'), guest=id('guest-player'),slot=id('station-frame'), buttons=[...document.querySelectorAll('[data-station]')];
 const sources={
  nothing:['Nothing Less Radio','https://nothinglessradio.net/','Press Play in the bottom bar for the live broadcast.'],
- savage:['SavageLife Radio','https://www.savagelifeentertainment.com/#radio','Close the fan sign-up if it appears. Press Play in the bottom bar or select a song from the station list.']
+ savage:['SavageLife Radio · YouTube replays','https://www.savagelifeentertainment.com/#radio','Press Play for recorded selections from SavageLife Radio. For the station’s own playlist, open the official player and tap Play at the bottom.']
 };
 let current='triple';
 const triple=live.querySelector('iframe'), original=triple.src;
@@ -24,9 +24,11 @@ function tune(key){
  guest.querySelector('p').textContent=tip;
  id('open-station').href=url;
  const player=document.createElement('iframe');
- player.title=name+' official player';
+ player.title=name+' player';
  player.allow='autoplay; fullscreen';
- player.src=url;slot.append(player);
+ id('open-station').textContent=key==='savage'?'Open SavageLife’s official radio player ↗':'Open Nothing Less Radio ↗';
+ player.src=key==='savage'?'https://www.youtube.com/embed/CZHUZdKfIMc?playlist=H6XsX2xCDnM,aCWWVjcZALw&playsinline=1&rel=0':url;
+ slot.append(player);
 }
 buttons.forEach(b=>b.onclick=()=>tune(b.dataset.station));
 document.querySelectorAll('[data-tune]').forEach(b=>b.onclick=()=>{tune(b.dataset.tune);id('radio-hub').scrollIntoView({block:'start'})});
