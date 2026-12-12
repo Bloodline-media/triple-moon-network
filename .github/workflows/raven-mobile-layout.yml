@@ -1,4 +1,4 @@
-name: Raven mobile layout and independent player
+name: Mobile book covers and interview player
 on:
   workflow_dispatch:
   push:
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - name: Check actual deployed compact Raven layout and player controls
+      - name: Check deployed covers and interview selection
         run: |
           node <<'JS'
           const assert=require('node:assert/strict'),{chromium}=require('playwright');
@@ -23,24 +23,23 @@ jobs:
               const c=await b.newContext({viewport:{width,height:844},isMobile:width<600,hasTouch:width<600,deviceScaleFactor:1});
               await c.addInitScript(()=>{try{sessionStorage.setItem('site-visit-triple_moon','1')}catch{}});
               const p=await c.newPage();
-              let deployed=false;
-              for(let i=0;i<8;i++){await p.goto(base+'?layout-check='+i,{waitUntil:'domcontentloaded'});if(await p.locator('#compact-network-layout').count()){deployed=true;break}await p.waitForTimeout(5000)}
-              assert(deployed,'Latest compact layout not deployed');
-              const raven=p.locator('#raven'),screen=p.locator('#raven-screen');
-              await raven.scrollIntoViewIfNeeded();
-              await p.waitForSelector('#raven-local-slot iframe',{state:'attached',timeout:15000});
-              const dims=await raven.evaluate(e=>{const r=e.getBoundingClientRect(),kids=[...e.children].filter(k=>!k.hidden).map(k=>k.getBoundingClientRect());return {height:r.height,width:r.width,bottomGap:r.bottom-Math.max(...kids.map(k=>k.bottom)),gap:Math.max(...kids.slice(1).map((k,i)=>k.top-kids[i].bottom)),align:getComputedStyle(e).alignSelf,scroll:document.documentElement.scrollWidth,viewport:innerWidth}});
-              const box=await screen.boundingBox();assert(Math.abs(box.width/box.height-16/9)<.08,'Bad video aspect ratio');
-              assert(dims.height<850,'Raven card too tall '+JSON.stringify(dims));assert(dims.gap<35,'Empty space between controls '+JSON.stringify(dims));assert(dims.bottomGap<35,'Empty space after controls '+JSON.stringify(dims));assert(dims.scroll<=dims.viewport+2,'Horizontal overflow');
-              console.log('PASS compact Raven '+width+'px '+JSON.stringify(dims));
+              for(let i=0;i<16;i++){
+                await p.goto(base+'?layout-check='+process.env.GITHUB_SHA+i,{waitUntil:'domcontentloaded'});
+                if(await p.locator('#books').count())break;
+                await p.waitForTimeout(5000);
+              }
+              assert.equal(await p.locator('#books a img').count(),3);
+              await p.locator('#books').scrollIntoViewIfNeeded();
+              await p.waitForFunction(()=>Array.from(document.querySelectorAll('#books img')).every(i=>i.naturalWidth>0),null,{timeout:20000});
+              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
               await p.locator('#stop-tv').click();
-              const before=await p.locator('#raven-local-slot iframe').getAttribute('src');
-              await p.locator('#raven-local-next').click();
-              const after=await p.locator('#raven-local-slot iframe').getAttribute('src');
-              assert.notEqual(after,before);assert.equal(await p.locator('#signal').textContent(),'STANDBY');
-              await p.locator('#raven-local-stop').click();assert.equal(await p.locator('#raven-local-slot iframe').count(),0);
-              await p.locator('#raven-local-start').click();assert(await p.locator('#raven-local-slot iframe').count());
-              console.log('PASS independent Next, Stop, Play controls with main TV stopped '+width+'px (embed presence, not actual video playback)');
+              assert.equal(await p.locator('#signal').textContent(),'STANDBY');
+              await p.locator('#interviews summary').click();
+              const first=p.locator('#interview-list button').first();
+              await first.click();
+              assert(await p.locator('#showname').textContent());
+              assert.equal(await p.locator('#stop-tv').isEnabled(),true);
+              console.log('PASS covers, mobile width, interview controls',width);
               await c.close();
             }
           }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)})
