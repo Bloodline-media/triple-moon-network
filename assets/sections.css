@@ -118,3 +118,18 @@ nav a{white-space:normal;line-height:1.15;font-size:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tm-covers a{transition:none}}
 
 #books{min-width:0}.pod-info .program-list button{width:100%}.dj-network-links>a{min-width:0;overflow-wrap:anywhere}.featured-mix iframe{max-width:100%}.radio-player{min-width:0}.show-grid>*{min-width:0}.official-network-brand h2{min-width:0}.brand .mast-logo{display:block}.radio-title>div:last-child{min-width:0}.show-grid .traffic-poster{min-width:0}
+
+nav{justify-content:stretch}
+#radio-hub{margin-top:var(--g)}
+#radio[hidden],#guest-player[hidden]{display:none!important}
+.station-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.station-picker button{justify-content:flex-start;gap:16px;border-radius:14px;min-width:0;padding:16px;white-space:normal;text-align:left;color:#fff3da;background:#160e20;border:1px solid #815e42;font-size:clamp(14px,1.4vw,21px)}
+.station-picker img,.station-picker b{display:grid;place-items:center;flex:none;width:64px;height:64px;object-fit:contain;background:#09050e;border-radius:50%;box-shadow:var(--halo);font:italic 900 30px Georgia;color:#ffc878}
+.station-picker small{display:block;font-size:12px;color:#e2ccf6;margin-top:3px;font-weight:500}
+.station-picker button:is([aria-pressed=true],:hover){background:linear-gradient(110deg,#4c225f,#2a173b);border-color:#f9ca73;box-shadow:inset 0 -3px #f9ca73}
+#guest-player{margin-top:12px;padding:16px}
+.guest-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.guest-toolbar h2{font:700 23px Georgia;color:#ffdc9c;margin:0}
+.guest-tip{margin:10px 0;color:#ecdaf0}
+#station-frame iframe{display:block;width:100%;height:clamp(380px,60svh,620px);border:0;border-radius:10px;background:#08060a;margin-bottom:12px}
+@media(max-width:800px){.station-picker{gap:6px}.station-picker button{padding:13px 4px;flex-direction:column;text-align:center;gap:10px;font-size:13px;line-height:1.2}.station-picker img,.station-picker b{width:48px;height:48px;font-size:23px}.station-picker small{font-size:11px}.guest-toolbar h2{font-size:19px}#guest-player{padding:9px}#close-station{padding:8px}}
