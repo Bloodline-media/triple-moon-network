@@ -30,3 +30,15 @@
 .tour-art img{display:block;width:100%;height:auto;border-radius:8px}
 #spotlight .tm-tour h2{font-size:clamp(26px,3.4vw,50px)}
 @media(max-width:720px){#spotlight article.tm-tour{grid-template-columns:1fr}}
+
+.traffic-show{display:grid;grid-template-columns:minmax(0, min(42%,420px)) 1fr;gap:clamp(16px,4vw,56px);align-items:center;margin-top:16px;background:radial-gradient(ellipse at top right,#65251177,transparent 65%),#10090e;border-color:#bd793d;overflow:hidden}
+.traffic-poster img{width:100%;height:auto;display:block}
+.traffic-info{padding:22px 24px 22px 0;min-width:0}
+.traffic-info h2{font:900 clamp(28px,4vw,62px)/1.03 system-ui,sans-serif;letter-spacing:-.04em;margin:10px 0}
+.traffic-info h2 em{display:block;color:#ffb850}
+.traffic-info .eyebrow{color:#ffc784;letter-spacing:.12em;font-size:12px}
+.traffic-time{border-left:3px solid #f48638;padding-left:14px;font-weight:750;font-size:clamp(17px,2vw,23px)}
+.traffic-time span{display:block;color:#ffe3b7;font-size:.85em}
+.traffic-actions{display:flex;gap:10px;flex-wrap:wrap}
+.traffic-actions .button{min-height:44px;white-space:normal}
+@media(max-width:720px){.traffic-show{grid-template-columns:1fr;gap:0}.traffic-info{padding:18px}.traffic-actions .button{flex:1 1 190px;text-align:center}}
