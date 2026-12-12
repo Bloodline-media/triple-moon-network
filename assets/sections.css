@@ -1,0 +1,120 @@
+/* Triple Moon section hierarchy */
+:root{--rim:#d7aa63;--pad:clamp(16px,2vw,30px);--g:clamp(12px,1.55vw,24px);--halo:0 0 0 3px #100a16,0 0 0 4px #ddb46d,0 12px 26px #0009,0 0 32px #bb69fb52}
+header,main,footer{max-width:1440px}
+main{padding-inline:clamp(12px,3vw,46px)}
+header nav,.network-headlines{width:94%}
+nav{display:grid;grid-template-columns:repeat(9,auto);background:#150c1efa}
+nav a{display:grid;place-items:center;padding:12px 6px;min-height:46px;font-size:clamp(11px,.94vw,14px);text-transform:none;font-weight:700}
+.mast{padding:14px 0}
+.mast .brand{padding:16px 30px;display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:center}
+.mast .brand .mast-logo{grid-row:1/5;width:clamp(116px,11vw,148px);height:auto;border-radius:20%;box-shadow:var(--halo)}
+.brand h1{font-size:clamp(36px,4.2vw,62px)}
+.band-title{display:flex;gap:14px;align-items:center;margin:36px 0 16px;color:#ffe1a0}
+.band-title span{letter-spacing:2px;font-size:19px}
+.band-title h2,#schedule h2,#submissions h2,.pod-info h2{font:700 clamp(23px,2.3vw,34px)/1.15 Georgia,serif;margin:0;text-transform:none;color:#ffe4b2}
+.band-title:after{content:"";height:1px;background:linear-gradient(90deg,#d5a961,transparent);flex:1}
+.panel,.television,.nerve-station{border-radius:18px;border-color:#aa835390;box-shadow:0 9px 26px #0005;min-width:0}
+.tvtop{padding:12px 17px;background:linear-gradient(110deg,#321849,#110b19)}
+.tvtop h2{display:flex;align-items:center;gap:14px;font:700 clamp(18px,2vw,28px) Georgia,serif}
+.tvtop img{border-radius:50%;box-shadow:var(--halo)}
+.tvbar{flex-wrap:wrap;padding:14px}
+.tvbar>div{min-width:0}
+#showname{overflow-wrap:anywhere}
+.radio{padding:var(--pad);margin:var(--g) 0;background:radial-gradient(ellipse at left,#44205e,#110c1a 72%)}
+.radio-title{gap:clamp(14px,2.2vw,36px)}
+.radio-title h2{font-size:clamp(18px,2.1vw,32px)}
+.radio-art{width:clamp(94px,12vw,154px);border-radius:20%;box-shadow:var(--halo)}
+.radio-player{max-width:580px}
+.show-grid,.dj-pair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--g);align-items:start}
+.show-grid .traffic-show{margin:0;display:grid;grid-template-columns:1fr;gap:0}
+.traffic-poster{display:block;background:radial-gradient(ellipse,#552517,#120b10 85%);padding:16px}
+.traffic-poster img{max-width:480px;margin:auto;border-radius:12px;box-shadow:0 10px 30px #000a,0 0 0 1px #ebac5f}
+.traffic-info,#schedule,#submissions{padding:var(--pad)}
+.traffic-info h2{font-size:clamp(26px,2.6vw,40px)}
+.traffic-info h2 em{display:inline}
+.traffic-info p{margin-block:9px}
+#schedule{background:linear-gradient(145deg,#311943,#0f0a17)}
+#schedule>p:not(.muted){padding:15px 18px;background:#130c1b;border-left:3px solid var(--gold);border-radius:6px;line-height:1.7}
+#schedule>p strong,#schedule summary{color:#ffda93}
+#schedule summary,.archive summary{cursor:pointer;padding:12px;font-weight:700;font-size:15px}
+#schedule-list p{margin:0;padding:12px 4px;border-top:1px solid #ffffff1a;font-size:14px}
+#interviews{display:grid;grid-template-columns:minmax(160px,26%) 1fr;margin-top:var(--g);gap:var(--pad);padding:var(--pad);background:radial-gradient(ellipse at left,#55202d,#100b17 70%)}
+.feature-art{height:auto;aspect-ratio:1;max-width:245px;justify-self:center;box-shadow:var(--halo);border-radius:18px}
+.pod-info{min-width:0;text-align:left}
+.pod-info p{margin:10px 0 18px;color:#d6c5de;font-size:15px}
+.pod-info .archive{margin:10px 0;background:#0a061388;border-radius:10px}
+.pod-info>button{width:auto}
+#spotlight{gap:var(--g)}
+#spotlight :is(.tm-music,.tm-ring){display:grid;grid-template-columns:clamp(95px,11vw,162px) 1fr;gap:4px 24px;align-items:center}
+.show-mark{grid-row:1/5;display:block;width:100%;height:auto;border-radius:15%;box-shadow:var(--halo)}
+#spotlight .tm-tour{overflow:hidden}
+.tour-art img{box-shadow:0 8px 22px #000a,0 0 0 1px var(--rim)}
+.tm-directory{justify-content:center;padding:14px;gap:8px 22px}
+.tm-covers{margin:var(--g) auto 0;grid-template-columns:repeat(3,minmax(0,235px));justify-content:center;gap:clamp(9px,4vw,64px);padding:clamp(13px,3vw,40px);background:radial-gradient(ellipse at 50% 110%,#50255c,#110b18 78%)}
+.tm-covers img{box-shadow:0 0 0 1px #a98451,0 14px 20px #0009}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g)}
+.bottom .panel{padding:var(--pad)}
+.bottom>p{margin:0}
+.bottom p{font-size:14px}
+.official-network-brand,.featured-dj-head{gap:26px;background:radial-gradient(ellipse at left,#432158,#130b1a 80%);padding:24px}
+.official-network-brand h2,.featured-dj-head h2{font-size:clamp(23px,2.4vw,36px)}
+#nerve-djs .official-network-brand img{width:130px;height:130px;border-radius:50%;box-shadow:var(--halo);background:#080510}
+#dj-league .official-network-brand img{width:min(360px,100%);height:auto;filter:drop-shadow(0 5px 4px #000) drop-shadow(0 0 14px #ce78ff69)}
+.nerve-stations{gap:var(--g)}
+.nerve-station{padding:18px;text-align:center;background:linear-gradient(#2a1637,#100b18)}
+.official-station-brand{flex-direction:column;justify-content:center;gap:18px;padding-block:8px}
+.official-station-brand img,.city-mark{width:128px;height:128px;box-shadow:var(--halo);border-radius:16px;object-fit:contain;background:#0c0711}
+.official-station-brand img[alt^="WNRV"]{width:min(210px,96%);padding:12px}
+.city-mark{display:grid;place-content:center;color:var(--gold);font:900 29px/.95 system-ui;letter-spacing:-1px}
+.nerve-radio h3,.featured-dj h3{color:#eaceff;font-size:20px}
+.bottom.dj-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.featured-dj-head img{height:108px;width:108px;box-shadow:var(--halo)}
+.featured-dj-head>div{min-width:0;overflow-wrap:anywhere}
+#submissions{margin-top:var(--g);display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+#submissions a{margin-left:auto;color:var(--gold)}
+#submissions p{margin:0}
+footer{padding-bottom:85px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+:is(.show-mark,.official-station-brand img,.official-network-brand img,.featured-dj-head img,.feature-art,.radio-art,.mast-logo){transition:transform .22s ease}
+:is(.show-mark,.official-station-brand img,.official-network-brand img,.featured-dj-head img,.feature-art,.radio-art,.mast-logo):hover{transform:translateY(-3px) scale(1.045)}
+}
+@media(max-width:1050px){
+nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+nav a{border-bottom:1px solid #aa83534d}
+.mast .brand:before,.mast .brand:after{display:none}
+.bottom.dj-pair,.show-grid{grid-template-columns:minmax(0,1fr)}
+.show-grid .traffic-show{grid-template-columns:40% 1fr}
+#schedule-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 14px}
+.radio{flex-direction:column}.radio-player{width:100%;max-width:640px}
+}
+@media(max-width:720px){
+.mast .brand{display:flex;flex-direction:column;padding:16px 10px;max-width:96%;gap:4px}
+.mast .brand .mast-logo{width:118px;margin:4px 0 12px}
+.brand h1{font-size:clamp(25px,8.5vw,40px)}
+.brand .network-title{font-size:13px}
+nav a{white-space:normal;line-height:1.15;font-size:12px}
+.show-grid .traffic-show,#interviews{grid-template-columns:minmax(0,1fr)}
+.pod-info{text-align:center}
+.feature-art{width:min(76%,214px)}
+.traffic-info h2 em{display:block}
+.official-network-brand,.featured-dj-head{flex-direction:column;align-items:center;text-align:center;padding:18px 12px;gap:18px}
+.featured-dj-head img{width:98px;height:98px}
+#nerve-djs .official-network-brand img{width:110px;height:110px}
+.radio-art{width:82px}
+.radio-title p{font-size:11px}
+.band-title{margin-top:26px}
+.tvtop{padding:10px;gap:8px;flex-wrap:wrap}
+.tvtop img{width:36px;height:36px}
+.tvtop h2{gap:10px}
+#submissions a{margin-left:0}
+}
+@media(max-width:560px){
+#spotlight :is(.tm-music,.tm-ring){display:flex;align-items:center;text-align:center;padding:22px 14px}
+.show-mark{width:128px;margin-bottom:14px}
+#spotlight .artist-row{justify-content:center}
+.tm-directory{text-align:center}
+.nerve-stations{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tm-covers a{transition:none}}
+
+#books{min-width:0}.pod-info .program-list button{width:100%}.dj-network-links>a{min-width:0;overflow-wrap:anywhere}.featured-mix iframe{max-width:100%}.radio-player{min-width:0}.show-grid>*{min-width:0}.official-network-brand h2{min-width:0}.brand .mast-logo{display:block}.radio-title>div:last-child{min-width:0}.show-grid .traffic-poster{min-width:0}
