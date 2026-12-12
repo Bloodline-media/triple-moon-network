@@ -14,10 +14,11 @@ function tune(key){
  current=key;
  slot.replaceChildren();
  document.querySelectorAll('audio').forEach(a=>a.pause());
- if(!id('stop-tv').disabled)id('stop-tv').click();
+ const stopTV=id('stop-tv');
+ if(stopTV&&!stopTV.disabled)stopTV.click();
  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.station===key));
  live.hidden=key!=='triple'; guest.hidden=!live.hidden;
- if(!live.hidden){triple.src=original;return}
+ if(!live.hidden){if(triple.src!==original)triple.src=original;return}
  if(triple.hasAttribute('src'))triple.removeAttribute('src');
  const [name,url,tip]=sources[key];
  guest.querySelector('h2').textContent=name;
