@@ -1,4 +1,4 @@
-/* Public replay catalog. Witchcraft TV uses its original Strimm embed from the owner-provided Netlify export. */
+/* Public replay catalog. */
 window.TRIPLE_MOON={
   "programs": [
     {
@@ -538,11 +538,6 @@ window.TRIPLE_MOON={
       "duration": "PT1H44M4S"
     }
   ],
-  "book": {
-    "title": "The Witch at the Gate: A Lone Wolf’s Grimoire of Redemption, Hermetics, and Contemporary Witchcraft",
-    "description": "Harold Sanford Carter III • 759-page grimoire and teachings. Visit the publisher for the current price and availability.",
-    "purchaseUrl": "https://witchcrafttv.online/shop"
-  },
   "schedule": [
     {
       "date": "2026-12-11",
@@ -613,14 +608,7 @@ window.TRIPLE_MOON={
   },
   "channels": {
     "interviews": "https://www.youtube.com/@djshawndawg/streams",
-    "witchcraft": "https://witchcrafttv.online/",
     "raven": "https://www.youtube.com/@SelenaGreenfield/streams"
-  },
-  "witchcraft": {
-    "officialUrl": "https://witchcrafttv.online/",
-    "embedUrl": "https://iframe.strimm.com/HaroldCarter/WitchcraftTV?guideMode=fixed;&keepGuideOpened=false&slot=T52520#double-https://witchcrafttv.online",
-    "networkUrl": "https://strimm.com/HaroldCarter",
-    "embedStatus": "Original Strimm embed recovered from owner-provided Netlify archive; browser playback requires verification"
   },
   "channelIds": {
     "raven": "UCOANyCAo_bTWXyMW9tYs7TA"
