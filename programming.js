@@ -136,6 +136,13 @@ window.TRIPLE_MOON={
       "source": "cXBUDOUdpNg",
       "live": false,
       "duration": "PT26M48S"
+    },
+    {
+      "title": "Quis — Strike A Pose (Scorpion Mindset)",
+      "category": "special",
+      "type": "youtube",
+      "source": "UQMrX3_rK4c",
+      "live": false
     }
   ],
   "schedule": [
@@ -207,6 +214,8 @@ window.TRIPLE_MOON={
     "player": "https://player.live365.com/a37882"
   },
   "channels": {
-    "interviews": "https://www.youtube.com/@djshawndawg/streams"
+    "interviews": "https://www.youtube.com/@djshawndawg/streams",
+    "asarEl": "https://youtube.com/channel/UCRgsVDhAQ4oSwZbt-oYnqCA",
+    "savageLife": "https://www.youtube.com/channel/UCxxZMCSfk69E-ZS7Qnt2nOg"
   }
 };
