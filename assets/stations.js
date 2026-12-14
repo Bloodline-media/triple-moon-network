@@ -7,7 +7,7 @@ const sources={
  savage:['SavageLife Radio · YouTube replays','https://www.savagelifeentertainment.com/#radio','Press Play for recorded selections from SavageLife Radio. For the station’s own playlist, open the official player and tap Play at the bottom.']
 };
 let current='triple';
-const triple=live.querySelector('iframe'), original=triple.src;
+const triple=live.querySelector('iframe'), original=triple.getAttribute('src');
 function tune(key){
  if(key===current)return;
  if(!sources[key]&&key!=='triple')return;
@@ -18,7 +18,7 @@ function tune(key){
  if(stopTV&&!stopTV.disabled)stopTV.click();
  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.station===key));
  live.hidden=key!=='triple'; guest.hidden=!live.hidden;
- if(!live.hidden){if(triple.src!==original)triple.src=original;return}
+ if(!live.hidden){if(original&&triple.getAttribute('src')!==original)triple.src=original;return}
  if(triple.hasAttribute('src'))triple.removeAttribute('src');
  const [name,url,tip]=sources[key];
  guest.querySelector('h2').textContent=name;
