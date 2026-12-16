@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id),conf=window.TRIPLE_MOON||{};
+const hostedTv=$('hosobi-tv-frame');if(hostedTv){$('standby').hidden=true;$('video-slot').hidden=true;$('signal').textContent='ON AIR';$('signal').classList.add('live');$('showtype').textContent='NOW PLAYING';$('showname').textContent='Triple Moon TV';$('tv-status').textContent='Triple Moon TV is playing in the screen above.';['start-tv','next-tv','stop-tv','fullscreen'].forEach(id=>{const e=$(id);if(e){e.disabled=true;e.hidden=true}});return;}
 const node=(tag,value)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e};
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:null}catch{return null}};
 const youtubeId=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{11}$/.test(s);
