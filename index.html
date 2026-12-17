@@ -63,7 +63,7 @@ header nav a[href="#nuwaubia"]{background:#f1ca7d;color:#190e21;font-weight:900}
 @media(prefers-reduced-motion:reduce){#screen.on i{animation:none;transform:scaleY(.5)}}
 #tv{scroll-margin-top:15px;margin-bottom:95px}
 #tv .tvbar{flex-wrap:wrap}
-</style></head><body><a class="skip" href="#radio-hub">Skip to radio</a>
+</style><style>[data-open-tm-player][hidden]{display:none!important}</style></head><body><a class="skip" href="#radio-hub">Skip to radio</a>
 <header id="home"><div class="network-headlines" aria-label="Network headlines"><span class="network-headline-label">HEADLINES</span><div class="network-headline-window"><div class="network-headline-scroll"><a href="https://atbnovelties.myshopify.com/" target="_blank" rel="noopener noreferrer">ATB Novelties — Visit the online store ↗</a><a href="#spotlight">DJ ShawnDawg · Music &amp; AshFall Wrestling ↓</a><a href="#traffic-jams">The Traffic Jams Mix Show · Fridays 2 PM CT / 3 PM ET ↓</a><a aria-hidden="true" tabindex="-1" href="https://atbnovelties.myshopify.com/" target="_blank" rel="noopener noreferrer">ATB Novelties — Visit the online store ↗</a><a aria-hidden="true" tabindex="-1" href="#spotlight">DJ ShawnDawg · Music &amp; AshFall Wrestling ↓</a><a aria-hidden="true" tabindex="-1" href="#traffic-jams">The Traffic Jams Mix Show · Fridays 2 PM CT / 3 PM ET ↓</a></div></div></div><div class="mast"><div class="brand"><img src="assets/radio-logo.jpg?v=20261210-egypt" alt="Triple Moon Radio" width="112" height="112" class="mast-logo"><p class="eyebrow">BLOODLINE ENTERTAINMENT &amp; MEDIA GROUP™</p><h1>TRIPLE MOON</h1><p class="network-title">RADIO &amp; TELEVISION NETWORK™</p><p class="tag">ALL GENRES · ALL CULTURES · ALL REAL</p></div><button type="button" class="tm-live-cta tm-header-listen" data-open-tm-player aria-controls="tm-live-audio" aria-pressed="false"><span aria-hidden="true">●</span> LISTEN LIVE</button></div><nav aria-label="Main navigation"><a href="#nuwaubia">Nuwaubia</a><a href="#radio-hub">Radio</a><a href="#tv">Radio &amp; TV</a><a href="#schedule">Schedule</a><a href="#interviews">Interviews</a><a href="#spotlight">Music &amp; events</a><a href="#books">Books</a><a href="#networks">DJ networks</a><a href="#featured">Featured DJs</a><a href="#submissions">Submissions</a></nav></header>
 <main>
 <section id="nuwaubia" class="panel" aria-labelledby="nuwaubia-title">
@@ -145,11 +145,11 @@ header nav a[href="#nuwaubia"]{background:#f1ca7d;color:#190e21;font-weight:900}
   $('#signal').textContent=live?'LIVE':'RADIO';
   $('#signal').classList.toggle('live',live);
   $('#screen').classList.toggle('on',live);
-  const sound=wanted&&!blocked&&!audio.paused&&!audio.muted;
   for(const b of buttons){
-   b.textContent=b.closest('.tm-listen-dock')?(sound?'🔊':'🔇'):(sound?'Mute radio':'Listen live');
-   b.setAttribute('aria-label',sound?'Mute Triple Moon Radio':'Listen to Triple Moon Radio');
-   b.setAttribute('aria-pressed',String(sound));
+   b.hidden=live||(wanted&&!blocked&&!audio.paused&&!audio.error&&!audio.ended);
+   b.textContent=b.closest('.tm-listen-dock')?'▶':'Listen live';
+   b.setAttribute('aria-label','Listen to Triple Moon Radio');
+   b.removeAttribute('aria-pressed');
   }
  }
  function active(){return wanted&&!blocked&&!widget.open&&station.getAttribute('aria-pressed')==='true'}
@@ -185,12 +185,9 @@ header nav a[href="#nuwaubia"]{background:#f1ca7d;color:#190e21;font-weight:900}
   wanted=true;blocked=false;audio.muted=false;start(!!audio.error||audio.ended);
  }
  buttons.forEach(b=>b.onclick=()=>{
-  if(active()&&!audio.paused&&!audio.error){
-   audio.muted=!audio.muted;
-   label(audio.muted?'Live · Muted':'Live · Now playing',audio.readyState>=3);
-  }else tune();
+  if(!active()||audio.paused||audio.error||audio.ended)tune();
  });
- audio.onplaying=()=>{if(!active()){audio.pause();return}cancel();delay=2000;label(audio.muted?'Live · Muted':'Live · Now playing',true)};
+ audio.onplaying=()=>{if(!active()){audio.pause();return}cancel();delay=2000;label('Live · Now playing',true)};
  audio.onwaiting=audio.onstalled=()=>{if(active()&&audio.readyState<3){label('Buffering…');retry(15000)}};
  audio.ontimeupdate=()=>{if(active()&&!audio.paused&&audio.readyState>=3)cancel()};
  audio.onerror=audio.onended=failed;
@@ -200,7 +197,7 @@ header nav a[href="#nuwaubia"]{background:#f1ca7d;color:#190e21;font-weight:900}
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-station],[data-tune],#close-station,.radio-links a,#open-tv');
   if(!b)return;
-  if(b===station||b.id==='close-station'){if(e.isTrusted)queueMicrotask(tune)}
+  if(b===station||b.id==='close-station'){if(e.isTrusted&&(!active()||audio.paused||audio.error||audio.ended))queueMicrotask(tune)}
   else{stop();widget.open=false}
  },true);
  function resume(){if(active()&&(audio.paused||audio.error||audio.ended))start(true)}
