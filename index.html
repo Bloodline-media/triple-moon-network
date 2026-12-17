@@ -54,8 +54,11 @@ header nav a[href="#nuwaubia"]{background:#f1ca7d;color:#190e21;font-weight:900}
 #nuwaubia .nuwaubia-note{font-size:13px;color:#d0c0d3;margin:0}
 @media(max-width:760px){#nuwaubia{grid-template-columns:minmax(0,1fr);min-height:0;padding:24px 18px;gap:24px;margin:14px 0 28px}#nuwaubia .nuwaubia-copy{text-align:left}#nuwaubia .nuwaubia-break{display:none}#nuwaubia .nuwaubia-actions{padding:12px}}
 </style> <style>
-#screen{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;aspect-ratio:16/9;min-height:245px;background:radial-gradient(ellipse,#482366,#0c0715 73%)}
-#screen{min-height:0}#station-video{width:100%;height:100%;display:block;object-fit:contain;background:#090611}
+#tv #screen{display:block;aspect-ratio:auto;min-height:260px;overflow:visible;border:0;background:#080609;z-index:105}
+#tv .tvtop{flex-wrap:wrap}
+#tv .tvbar .button{white-space:normal}
+@media(max-width:370px){#tv{margin-inline:calc(50% - 50vw);grid-template-columns:minmax(0,1fr)}#tv .television{padding:0;border:0}#tv .guardian{display:none}}
+body.tv-in-view .tm-listen-dock{visibility:hidden}
 #tv{scroll-margin-top:15px;margin-bottom:95px}
 #tv .tvbar{flex-wrap:wrap}
 </style><style>[data-open-tm-player][hidden]{display:none!important}</style></head><body><a class="skip" href="#radio-hub">Skip to radio</a>
@@ -69,8 +72,8 @@ header nav a[href="#nuwaubia"]{background:#f1ca7d;color:#190e21;font-weight:900}
 <button type="button" data-station="triple" aria-pressed="true"><img src="assets/radio-logo.jpg" alt=""><span>Triple Moon Radio<small>Live365</small></span></button>
 <button type="button" data-station="nothing" aria-pressed="false"><img src="https://nothinglessradio.net/wp-content/themes/nothingless-radio/assets/brand/profile-transparent.png" alt=""><span>Nothing Less Radio<small>Live broadcast</small></span></button>
 <button type="button" data-station="savage" aria-pressed="false"><b aria-hidden="true">SL</b><span>SavageLife Radio<small>YouTube replays</small></span></button></div><section id="radio" class="panel radio"><div class="radio-title"><div class="radio-art"><img src="assets/radio-logo.jpg?v=20261210-egypt" alt="Triple Moon Radio emblem" onerror="this.hidden=true"><span aria-hidden="true">☽●☾</span></div><div><h2>TRIPLE MOON RADIO™</h2><p>24/7 RADIO · POWERED BY LIVE365</p><p class="muted">Music across every phase.</p></div></div><div class="radio-player" id="tm-player-dock" aria-label="Triple Moon Radio player"><div class="tm-dock-heading"><strong>TRIPLE MOON RADIO™</strong><button type="button" id="tm-player-close" aria-label="Minimize radio player">Minimize ↓</button></div><audio id="tm-live-audio" autoplay playsinline preload="auto" style="display:none" aria-label="Triple Moon Radio live audio" src="https://streaming.live365.com/a37882"></audio><p id="tm-radio-status" role="status" aria-live="polite">Connecting to Triple Moon Radio…</p><details id="tm-official-widget"><summary>Official Live365 player</summary><iframe title="Live365 Triple Moon Radio" data-src="https://live365.com/embeds/v1/player/a37882?s=md&amp;m=dark&amp;c=mp3" allow="autoplay" loading="eager"></iframe></details><div class="controls radio-links"><a class="button gold" href="https://player.live365.com/a37882" target="_blank" rel="noopener noreferrer">▶ Listen in Live365 player</a><a class="button" href="https://live365.com/station/Triple-Moon-Radio-a37882" target="_blank" rel="noopener noreferrer">Station page ↗</a></div><p class="muted">If the music doesn’t start, tap the page once.</p></div></section><section id="guest-player" class="panel" hidden><div class="guest-toolbar"><h2></h2><button type="button" id="close-station">Stop &amp; close</button></div><p class="guest-tip"></p><div id="station-frame"></div><a class="button gold" target="_blank" rel="noopener noreferrer" id="open-station">Open station website ↗</a></section></div>
-<section id="tv" class="stage" aria-labelledby="tv-title"><aside class="guardian left" aria-hidden="true"><svg viewBox="0 0 100 400" preserveAspectRatio="xMidYMid slice"><path fill="#21102c" stroke="#a37a3b" d="M10 400V210L32 170 24 90 17 20 51 67 85 15 75 103 83 148 61 172 87 210V400Z"/><path fill="#d5ac5d" d="m27 115 24 7-16 8zm47 0-20 7 12 8z"/><path stroke="#c49a53" stroke-width="3" fill="none" d="M32 170 51 197 61 172M20 210Q50 245 80 210M15 230Q50 266 85 230M20 290H80M20 315H80M20 340H80"/></svg></aside><div class="television"><div class="tvtop"><h2 id="tv-title"><img src="assets/radio-logo.jpg?v=20261210-egypt" width="48" height="48" alt="">Triple Moon Radio™</h2><span class="signal" id="signal">RADIO</span></div>
-<div id="screen" class="screen"><video id="station-video" autoplay muted loop playsinline preload="auto" poster="assets/radio-logo.jpg" aria-label="Triple Moon Radio animated station ident" src="assets/triple-moon-radio.mp4"></video></div><div class="tvbar"><button type="button" class="tm-live-cta" data-open-tm-player aria-controls="tm-live-audio">Listen live</button><strong>Triple Moon Radio · Live365</strong><a class="button gold" id="open-tv" href="https://hosobi.com/triple-moon-tv" target="_blank" rel="noopener noreferrer">Watch Triple Moon TV ↗</a></div><p class="status" id="tv-status">Connecting…</p></div><aside class="guardian right" aria-hidden="true"><svg viewBox="0 0 100 400" preserveAspectRatio="xMidYMid slice"><path fill="#21102c" stroke="#a37a3b" d="M10 400V210L32 170 24 90 17 20 51 67 85 15 75 103 83 148 61 172 87 210V400Z"/><path fill="#d5ac5d" d="m27 115 24 7-16 8zm47 0-20 7 12 8z"/><path stroke="#c49a53" stroke-width="3" fill="none" d="M32 170 51 197 61 172M20 210Q50 245 80 210M15 230Q50 266 85 230M20 290H80M20 315H80M20 340H80"/></svg></aside></section>
+<section id="tv" class="stage" aria-labelledby="tv-title"><aside class="guardian left" aria-hidden="true"><svg viewBox="0 0 100 400" preserveAspectRatio="xMidYMid slice"><path fill="#21102c" stroke="#a37a3b" d="M10 400V210L32 170 24 90 17 20 51 67 85 15 75 103 83 148 61 172 87 210V400Z"/><path fill="#d5ac5d" d="m27 115 24 7-16 8zm47 0-20 7 12 8z"/><path stroke="#c49a53" stroke-width="3" fill="none" d="M32 170 51 197 61 172M20 210Q50 245 80 210M15 230Q50 266 85 230M20 290H80M20 315H80M20 340H80"/></svg></aside><div class="television"><div class="tvtop"><h2 id="tv-title"><img src="assets/radio-logo.jpg?v=20261210-egypt" width="48" height="48" alt="">Triple Moon TV™</h2><span class="signal">HOSOBI</span></div>
+<div id="screen" class="screen"><iframe id="hosobi-tv-frame" src="https://hosobi.com/embed/triple-moon-tv" title="Triple Moon TV, live on Hosobi" style="display:block;width:100%;aspect-ratio:16/10.5;min-width:320px;min-height:260px;border:0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="eager"></iframe></div><div class="tvbar"><button type="button" class="tm-live-cta" data-open-tm-player aria-controls="tm-live-audio">Listen live</button><strong>Triple Moon Radio · Live365</strong><span class="signal" id="signal">RADIO</span><a class="button gold" id="open-tv" href="https://hosobi.com/triple-moon-tv" target="_blank" rel="noopener noreferrer">Open TV on Hosobi ↗</a></div><p class="status" id="tv-status">Connecting…</p></div><aside class="guardian right" aria-hidden="true"><svg viewBox="0 0 100 400" preserveAspectRatio="xMidYMid slice"><path fill="#21102c" stroke="#a37a3b" d="M10 400V210L32 170 24 90 17 20 51 67 85 15 75 103 83 148 61 172 87 210V400Z"/><path fill="#d5ac5d" d="m27 115 24 7-16 8zm47 0-20 7 12 8z"/><path stroke="#c49a53" stroke-width="3" fill="none" d="M32 170 51 197 61 172M20 210Q50 245 80 210M15 230Q50 266 85 230M20 290H80M20 315H80M20 340H80"/></svg></aside></section>
 <div class="band-title" id="shows"><span aria-hidden="true">☽●☾</span><h2>Shows &amp; schedule</h2></div>
 <div class="show-grid"><section class="panel traffic-show" id="traffic-jams" aria-labelledby="traffic-title">
 <a class="traffic-poster" href="assets/traffic-jams.webp" target="_blank" rel="noopener" aria-label="Open the Traffic Jams Mix Show flyer full size"><img width="1536" height="1536" src="assets/traffic-jams.webp" alt="DJ ShawnDawg hosts The Traffic Jams Mix Show on Nothing Less Radio every Friday"></a>
@@ -138,7 +141,6 @@ header nav a[href="#nuwaubia"]{background:#f1ca7d;color:#190e21;font-weight:900}
   for(const s of ['#tm-radio-status','.tm-listen-dock small','#tv-status'])$(s).textContent=msg;
   $('#signal').textContent=live?'LIVE':'RADIO';
   $('#signal').classList.toggle('live',live);
-  $('#screen').classList.toggle('on',live);
   for(const b of buttons){
    b.hidden=live||(wanted&&!blocked&&!audio.paused&&!audio.error&&!audio.ended);
    b.textContent=b.closest('.tm-listen-dock')?'▶':'Listen live';
@@ -197,22 +199,18 @@ header nav a[href="#nuwaubia"]{background:#f1ca7d;color:#190e21;font-weight:900}
  function resume(){if(active()&&(audio.paused||audio.error||audio.ended))start(true)}
  window.addEventListener('online',resume);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
- const video=$('#station-video');
- function showVideo(){
-  if(!document.hidden&&video.paused)video.play().catch(()=>{});
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(([entry])=>document.body.classList.toggle('tv-in-view',entry.isIntersecting));
+  observer.observe($('#screen'));
  }
- document.addEventListener('visibilitychange',showVideo);
- window.addEventListener('pageshow',showVideo);
  function firstTap(e){
   if(!e.isTrusted||e.defaultPrevented||e.target.closest('audio,iframe,[data-station],[data-tune],[data-open-tm-player],#tm-official-widget,#close-station,a:not([href^="#"]),input,textarea,select'))return;
   if(wanted&&!widget.open&&station.getAttribute('aria-pressed')==='true'&&(blocked||audio.paused)){
    blocked=false;start(!!audio.error||audio.ended);
   }
-  showVideo();
  }
  document.addEventListener('click',firstTap,true);
  document.addEventListener('touchend',firstTap,{capture:true,passive:true});
  document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')firstTap(e)},true);
  start();
- showVideo();
 })();</script></body></html>
