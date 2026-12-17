@@ -120,6 +120,9 @@ header nav a[href="#nuwaubia"]{background:#f1ca7d;color:#190e21;font-weight:900}
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
   try{
    const r=await fetch('https://abacus.jasoncameron.dev/'+(hit?'hit':'get')+'/bloodline-media.github.io/triple-moon-network-visits-dec17',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!hit&&r.status===404&&last===109&&(await r.clone().json()).error==='Key not found'){
+    show('Previous visits · Waiting for new visits');return;
+   }
    if(!r.ok)throw Error();
    const {value}=await r.json();
    if(!Number.isSafeInteger(value)||value<0||109+value<last)throw Error();
