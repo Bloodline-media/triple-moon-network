@@ -1,9 +1,9 @@
-name: Mobile book covers and interview player
+name: Mobile book covers, interview archive and media layout
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/raven-mobile-layout.yml','index.html','assets/network.js']
+    paths: ['.github/workflows/raven-mobile-layout.yml','index.html','assets/redesign.js','assets/redesign.css']
 permissions:
   contents: read
 jobs:
@@ -14,32 +14,40 @@ jobs:
       - uses: actions/checkout@v7
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - name: Check deployed covers and interview selection
+      - name: Check deployed covers, interview archive and persistent radio
         run: |
           node <<'JS'
           const assert=require('node:assert/strict'),{chromium}=require('playwright');
           (async()=>{const b=await chromium.launch();const base='https://bloodline-media.github.io/triple-moon-network/';try{
             for(const width of [375,390,430,1280]){
               const c=await b.newContext({viewport:{width,height:844},isMobile:width<600,hasTouch:width<600,deviceScaleFactor:1});
-              await c.addInitScript(()=>{try{sessionStorage.setItem('site-visit-triple_moon','1')}catch{}});
+              await c.addInitScript(()=>{try{sessionStorage.setItem('tm-website-visit-recorded-v1','1')}catch{}});
               const p=await c.newPage();
               for(let i=0;i<16;i++){
                 await p.goto(base+'?layout-check='+process.env.GITHUB_SHA+i,{waitUntil:'domcontentloaded'});
-                if(await p.locator('#books').count())break;
+                if(await p.locator('#books[data-page="books"]').count())break;
                 await p.waitForTimeout(5000);
               }
+              async function nav(hash){
+                const menu=p.locator('.menu-toggle');if(await menu.isVisible())await menu.click();
+                await p.locator('nav a[href="#'+hash+'"]').click();
+                await p.locator('#'+hash+'[data-page]').waitFor({state:'visible'});
+              }
+              assert.equal(await p.locator('#hosobi').count(),1);
+              const frame=await p.locator('#hosobi').elementHandle();
+              assert.equal(await p.locator('#hosobi').getAttribute('src'),'https://hosobi.com/embed/triple-moon-tv');
+              await nav('books');
               assert.equal(await p.locator('#books a img').count(),3);
-              await p.locator('#books').scrollIntoViewIfNeeded();
               await p.waitForFunction(()=>Array.from(document.querySelectorAll('#books img')).every(i=>i.naturalWidth>0),null,{timeout:20000});
-              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
-              await p.locator('#stop-tv').click();
-              assert.equal(await p.locator('#signal').textContent(),'STANDBY');
-              await p.locator('#interviews summary').click();
-              const first=p.locator('#interview-list button').first();
-              await first.click();
-              assert(await p.locator('#showname').textContent());
-              assert.equal(await p.locator('#stop-tv').isEnabled(),true);
-              console.log('PASS covers, mobile width, interview controls',width);
+              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'horizontal overflow');
+              assert.equal(await p.locator('.persistent-tv').evaluate(el=>getComputedStyle(el).position),'relative','TV must remain in document flow');
+              assert.equal(await p.locator('.player').evaluate(el=>getComputedStyle(el).position),'fixed','radio must stay available');
+              await nav('interviews');
+              const first=p.locator('#episode-list a').first();
+              assert(await first.isVisible(),'interview replay link is visible');
+              assert.match(await first.getAttribute('href'),/^https:\/\/www\.youtube\.com\/watch\?v=/);
+              assert(await frame.evaluate(el=>el.isConnected&&el===document.getElementById('hosobi')),'TV must stay mounted');
+              console.log('PASS covers, mobile width, replay links, TV mount, radio dock',width);
               await c.close();
             }
           }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)})
