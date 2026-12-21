@@ -15,35 +15,93 @@ function route(){
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 window.addEventListener('hashchange',route);
 function update(message,playing=false){status.textContent=message;document.querySelectorAll('[data-play]').forEach(b=>{b.textContent=b.classList.contains('round')?(playing?'Ⅱ':'▶'):(playing?'Ⅱ Pause radio':'▶ Listen live');b.setAttribute('aria-label',playing?'Pause Triple Moon Radio':'Play Triple Moon Radio')})}
-// Try audible radio playback on arrival. If the browser blocks automatic
-// playback, use the visitor's first ordinary tap, or the explicit play button.
-let awaitingGesture=false;
-async function startRadio({automatic=false}={}){
- if(pending||!audio.paused)return;
- awaitingGesture=false;
+// One persistent stream across routes. Only reconnect while Triple Moon is selected.
+let wanted=true,blocked=false,retry=0,watch=0,attempt=0,delay=1500;
+function clearTimers(){
+ clearTimeout(retry); clearTimeout(watch); retry=watch=0;
+}
+function stopRadio(){
+ wanted=blocked=pending=false;attempt++;clearTimers();
+ audio.autoplay=false;audio.pause();update('Paused · Live365');
+}
+function reconnect(){
+ if(!wanted||blocked||retry)return;
+ clearTimeout(watch);watch=0;attempt++;pending=false;
+ update(navigator.onLine?'Reconnecting…':'Offline · Waiting for network',true);
+ if(!navigator.onLine)return;
+ retry=setTimeout(()=>startRadio(true),delay);
+ delay=Math.min(30000,delay*2);
+}
+function watchBuffer(){
+ if(wanted&&!blocked&&!retry&&!watch)watch=setTimeout(reconnect,18000);
+}
+async function startRadio(reload=false){
+ if(!wanted||(!reload&&pending))return;
+ clearTimers();blocked=false;pending=true;
+ const id=++attempt;
+ update('Connecting to Live365…',true);
+ watchBuffer();
+ try{
+  if(reload||audio.error||audio.ended)audio.load();
+  await audio.play();
+  if(id===attempt&&!audio.paused&&audio.readyState>=3)onPlaying();
+ }catch(e){
+  if(id!==attempt||!wanted)return;
+  if(e.name==='NotAllowedError'){
+   clearTimers();blocked=true;pending=false;
+   update('Tap to start live radio');
+  }else reconnect();
+ }
+}
+function onPlaying(){
+ if(!wanted){audio.pause();return}
+ if(audio.paused)return;
+ clearTimers();pending=blocked=false;delay=1500;
+ update('Playing live · Live365',true);
+}
+function toggle(){
+ if(wanted&&!blocked&&(!audio.paused||pending||retry)){stopRadio();return}
  document.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause()});
- document.querySelectorAll('details iframe').forEach(f=>{if(f.hasAttribute('data-src')){f.removeAttribute('src');f.closest('details').open=false}});
- pending=true;update('Connecting to Live365…');
- try{if(audio.error)audio.load();await audio.play()}
- catch(e){
-  if(e.name==='NotAllowedError'){awaitingGesture=true;update('Tap anywhere to start radio · Live365')}
-  else if(e.name!=='AbortError')update('Unable to connect · Open Live365')
- }finally{pending=false}
+ document.querySelectorAll('details iframe[data-src]').forEach(f=>{f.removeAttribute('src');f.closest('details').open=false});
+ const guestBox=document.querySelector('#guest-player');
+ if(guestBox&&!guestBox.hidden){document.querySelector('#guest-frame').replaceChildren();guestBox.hidden=true}
+ wanted=true;startRadio(true);
 }
-async function toggle(){
- awaitingGesture=false;
- if(!audio.paused||pending){audio.pause();pending=false;update('Paused · Live365');return}
- await startRadio()
+function unlock(event){
+ if(!event.isTrusted||!wanted||(!blocked&&!audio.paused)||retry||audio.error)return;
+ if(event.target.closest?.('[data-play],[data-guest],audio,video,iframe,input,select,textarea,summary,#close-guest'))return;
+ pending=false;startRadio();
 }
-document.addEventListener('click',event=>{
- if(!awaitingGesture||!event.isTrusted)return;
- const target=event.target;
- if(target.closest('[data-play], [data-guest], audio, video, iframe, input, select, textarea, summary, #close-guest, a[target="_blank"]'))return;
- startRadio();
-},true);
-document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',toggle));audio.addEventListener('playing',()=>{pending=false;update('Playing live · Live365',true)});audio.addEventListener('pause',()=>{pending=false;update('Paused · Live365')});audio.addEventListener('waiting',()=>update('Buffering…',true));audio.addEventListener('error',()=>{pending=false;update('Stream unavailable · Open Live365')});audio.volume=.8;document.querySelector('#volume').addEventListener('input',e=>audio.volume=Number(e.target.value));
-document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{const f=d.querySelector('iframe[data-src]');if(f){if(d.open){awaitingGesture=false;audio.pause();f.src=f.dataset.src}else f.removeAttribute('src')}}));
-document.querySelectorAll('audio:not(#radio-audio)').forEach(a=>{a.addEventListener('play',()=>{awaitingGesture=false;document.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()});const note=a.parentElement.querySelector('.radio-feedback');if(note)note.textContent='Connecting…'});a.addEventListener('playing',()=>{const note=a.parentElement.querySelector('.radio-feedback');if(note)note.textContent='Playing'});a.addEventListener('error',()=>{const note=a.parentElement.querySelector('.radio-feedback');if(note)note.textContent='Stream unavailable here. Try the official player.'})});
+document.addEventListener('click',unlock,true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')unlock(e)},true);
+document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',toggle));
+audio.addEventListener('playing',onPlaying);
+audio.addEventListener('waiting',()=>{if(wanted&&!blocked&&!retry){update('Buffering…',true);watchBuffer()}});
+audio.addEventListener('stalled',()=>{if(audio.readyState<3)watchBuffer()});
+audio.addEventListener('ended',reconnect);
+audio.addEventListener('error',reconnect);
+audio.addEventListener('pause',()=>{
+ if(!wanted||!audio.paused||blocked||retry||pending)return;
+ if(audio.error||audio.ended||!navigator.onLine){reconnect();return}
+ update('Paused · Tap to resume');
+});
+function recover(){
+ if(wanted&&!blocked&&(retry||audio.error||audio.ended||(!pending&&audio.paused)))startRadio(true);
+}
+window.addEventListener('online',recover);
+window.addEventListener('pageshow',e=>{if(e.persisted)recover()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)recover()});
+if('mediaSession' in navigator){
+ try{
+  navigator.mediaSession.setActionHandler('pause',stopRadio);
+  navigator.mediaSession.setActionHandler('play',()=>{if(audio.paused||!wanted)toggle()});
+ }catch{}
+}
+try{audio.volume=.8}catch{}
+document.querySelector('#volume').addEventListener('input',e=>audio.volume=Number(e.target.value));
+startRadio();
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{const f=d.querySelector('iframe[data-src]');if(f){if(d.open){stopRadio();f.src=f.dataset.src}else f.removeAttribute('src')}}));
+document.querySelectorAll('audio:not(#radio-audio)').forEach(a=>{a.addEventListener('play',()=>{stopRadio();document.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()});const note=a.parentElement.querySelector('.radio-feedback');if(note)note.textContent='Connecting…'});a.addEventListener('playing',()=>{const note=a.parentElement.querySelector('.radio-feedback');if(note)note.textContent='Playing'});a.addEventListener('error',()=>{const note=a.parentElement.querySelector('.radio-feedback');if(note)note.textContent='Stream unavailable here. Try the official player.'})});
 const data=window.TRIPLE_MOON;const root=document.querySelector('#episode-list');for(const p of data.programs.filter(p=>p.category==='interviews')){const link=document.createElement('a');link.href='https://www.youtube.com/watch?v='+encodeURIComponent(p.source);link.target='_blank';link.rel='noopener noreferrer';const img=document.createElement('img');img.src=p.thumbnail||'https://i.ytimg.com/vi/'+p.source+'/hqdefault.jpg';img.alt='';img.loading='lazy';const title=document.createElement('strong');title.textContent=p.title;link.append(img,title);root.append(link)}
 function row(title,date,url){const el=document.createElement('div');el.className='schedule-row';const name=document.createElement(url?'a':'strong');name.textContent=title;if(url){name.href=url;name.target='_blank';name.rel='noopener noreferrer'}const time=document.createElement('time');time.textContent=date;el.append(name,time);return el}
 const upcoming=document.querySelector('#upcoming-list'),schedule=document.querySelector('#schedule-list'),past=document.querySelector('#past-schedule');
@@ -56,7 +114,7 @@ const guests={
 };
 const guest=document.querySelector('#guest-player'),guestFrame=document.querySelector('#guest-frame');
 document.querySelectorAll('[data-guest]').forEach(button=>button.addEventListener('click',()=>{
- const g=guests[button.dataset.guest];if(!g)return;awaitingGesture=false;audio.pause();
+ const g=guests[button.dataset.guest];if(!g)return;stopRadio();
  document.querySelector('#guest-title').textContent=g.name;document.querySelector('#guest-tip').textContent=g.tip;document.querySelector('#open-guest').href=g.url;
  const frame=document.createElement('iframe');frame.src=g.src;frame.title=g.name+' player';frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;guestFrame.replaceChildren(frame);guest.hidden=false;
  if(location.hash!=='#guest-player')location.hash='guest-player';else guest.scrollIntoView({block:'start'});
@@ -118,4 +176,4 @@ function sizeTV(){
 sizeTV();new ResizeObserver(sizeTV).observe(anchor);
 window.addEventListener('resize',sizeTV);
 // The TV remains in normal document flow; only the radio player is persistent on scroll.
-startRadio({automatic:true});
+
