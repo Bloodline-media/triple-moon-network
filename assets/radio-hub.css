@@ -45,3 +45,25 @@
 #tm-player-track{font-size:11px;max-width:42vw}
 }
 @media(max-width:370px){.tm-current{grid-template-columns:78px minmax(0,1fr)}.tm-track-cover{width:78px}.tm-track-title{font-size:20px}}
+.tm-track-cover{height:auto;object-fit:contain}
+@media(max-width:600px){
+ .tm-current{display:block}
+ .tm-current .tm-track-cover{width:min(100%,320px);height:auto;margin:0 auto 18px}
+ .tm-track-title{font-size:25px}
+ .tm-history .tm-platforms a{padding-inline:6px;font-size:11px}
+ .tm-history li{grid-template-columns:40px minmax(0,1fr);gap:9px}
+ .tm-history img{width:40px;height:40px}
+ .tm-radio-hub,.tm-radio-hub>*{min-width:0}
+ .site-stage main,.site-stage .page{overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+ header{padding:12px 10px;gap:6px}
+ header .brand{min-width:0;flex-shrink:1;gap:7px}
+ header .brand strong{font-size:14px}
+ header .brand small{font-size:8px}
+ header .menu-toggle{padding:9px 11px}
+ .player{gap:8px}
+ .site-stage .broadcast-strip{padding:12px;gap:7px}
+ .site-stage .channel-grid{grid-template-columns:minmax(0,1fr)}
+ .tm-radio-hub{grid-template-columns:minmax(0,1fr)}
+}
