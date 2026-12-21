@@ -1,0 +1,47 @@
+/* Radio discovery is additive: the existing player and TV retain their original logic. */
+#home .radio-brand-hero{overflow:hidden;border:1px solid #6c522c;background:#111015;border-radius:14px;margin-bottom:18px}
+.radio-brand-hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;background:#100c16}
+.radio-brand-copy{padding:clamp(20px,3.7vw,42px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}
+.radio-brand-copy h1{font:800 clamp(26px,4vw,48px)/1.08 system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.045em}
+.radio-brand-copy p{margin:0;color:#c6bfc0}
+.radio-brand-actions{display:flex;gap:10px;flex-wrap:wrap}
+.radio-brand-actions .button,.radio-brand-actions button{min-height:48px;padding:12px 18px}
+.radio-brand-actions .primary{background:#f0c66c!important;border-color:#f0c66c!important;color:#15100a!important}
+.tm-radio-hub{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;margin:0 0 28px}
+.tm-radio-card{min-width:0;padding:clamp(18px,3vw,30px);border:1px solid #54442d;border-radius:12px;background:linear-gradient(145deg,#211a16 0%,#141219 60%);color:#f8f4e9}
+.tm-radio-card h2{font-size:24px;letter-spacing:-.03em;margin:0}
+.tm-radio-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tm-onair{display:inline-flex;gap:7px;align-items:center;border:1px solid #7a5e35;border-radius:5px;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#e9c27e}
+.tm-onair::before{content:"";width:7px;height:7px;border-radius:50%;background:#a7a2a4}
+.tm-onair[data-state="live"]::before{background:#f36c52;box-shadow:0 0 8px #f36c5266}
+.tm-onair[data-state="off"]::before{background:#827d80}
+.tm-current{display:flex;gap:20px;align-items:center}
+.tm-track-cover{display:block;width:min(38%,180px);aspect-ratio:1;object-fit:cover;background:#120f15;border:1px solid #6c522c;border-radius:8px;flex:none}
+.tm-track-info{min-width:0;flex:1}
+.tm-track-artist{margin:0 0 4px;font-size:14px;color:#eac478;font-weight:750;overflow-wrap:anywhere}
+.tm-track-title{margin:0 0 12px;font-size:clamp(20px,2.4vw,34px);line-height:1.18;font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.tm-meta-note{color:#bcb5b5;font-size:12px;margin:14px 0 0}
+.tm-platforms{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tm-platforms a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 10px;color:#f1cc85;border:1px solid #655136;border-radius:6px;font-size:12px;line-height:1.2;font-weight:700;background:#251e19}
+.tm-platforms a:hover{background:#382b20;border-color:#f1cc85;text-decoration:none}
+.tm-history{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tm-history li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:11px;align-items:center;border-top:1px solid #49392b;padding:12px 0;min-width:0}
+.tm-history li:last-child{padding-bottom:0}.tm-history li:first-child{padding-top:0;border-top:0}
+.tm-history img{width:48px;height:48px;object-fit:cover;border-radius:5px;background:#100e14}
+.tm-history strong,.tm-history span{display:block;overflow-wrap:anywhere;line-height:1.28}
+.tm-history strong{font-size:14px}.tm-history span{font-size:13px;color:#c0b7b9;margin:3px 0 7px}
+.tm-history li.tm-empty{display:block;color:#c0b7b9}
+.tm-track-shop-label{margin:0 0 7px;color:#c9bba7;font-size:12px}
+.tm-radio-link{font-size:12px;font-weight:750;white-space:nowrap}
+#tm-player-track{display:block;max-width:min(48vw,460px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f1cc85}
+#tm-player-track[hidden]{display:none}
+@media(max-width:950px){.tm-radio-hub{grid-template-columns:1fr}.radio-brand-copy{grid-template-columns:1fr}.radio-brand-actions{width:100%}}
+@media(max-width:600px){
+.radio-brand-copy{padding:18px;gap:16px}.radio-brand-actions{display:grid;grid-template-columns:1fr}
+.tm-current{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px;align-items:start}
+.tm-track-cover{width:110px;max-width:100%}
+.tm-track-title{font-size:23px}.tm-track-artist{font-size:13px}.tm-platforms a{min-height:40px;padding:8px 9px}.tm-current .tm-platforms{grid-column:1/-1}
+.tm-radio-card{padding:17px}.tm-radio-card h2{font-size:21px}
+#tm-player-track{font-size:11px;max-width:42vw}
+}
+@media(max-width:370px){.tm-current{grid-template-columns:78px minmax(0,1fr)}.tm-track-cover{width:78px}.tm-track-title{font-size:20px}}
