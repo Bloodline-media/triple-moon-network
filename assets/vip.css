@@ -1,0 +1,24 @@
+body:has(#vip[open]){overflow:hidden}
+#vip{width:min(570px,94vw);max-width:none;max-height:93vh;max-height:93dvh;border:1px solid #edbf65;border-radius:22px;padding:0;color:#fff7ec;background:#100a17;box-shadow:0 0 50px #7522b844;overscroll-behavior:contain;scrollbar-color:#97723c #140d1f;margin:auto}
+#vip::backdrop{background:#06020ac9;backdrop-filter:blur(5px)}
+#vip [hidden]{display:none!important}
+.vip-frame{background:radial-gradient(ellipse at top,#42185a,transparent 55%),#0b0810;padding:0 clamp(14px,4vw,26px) 20px}
+#vip-x{position:sticky;float:right;top:7px;z-index:2;margin:7px -7px 0 0;border-radius:50%;background:#09030bd9;width:44px;height:44px;min-height:44px;padding:0;color:#ffdd95;font-size:28px}
+.vip-top{display:flex;align-items:center;gap:14px;padding:19px 2px 14px;border-bottom:1px solid #bb934f88}
+.vip-top img{width:clamp(58px,15vw,86px);border-radius:50%;border:1px solid #ecc775;box-shadow:0 0 26px #c34eff73}
+.vip-top b{font:800 clamp(9px,2.3vw,12px) system-ui;letter-spacing:.14em;color:#f5d48d}
+#vip h2{font:italic 900 clamp(24px,6.8vw,42px)/1.1 system-ui;letter-spacing:-.04em;color:#ffdb86;margin:3px 0}
+#vip p{font:500 15px/1.4 system-ui;color:#f7eaff;margin:13px 0}
+.vip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-bottom:15px}
+#vip label{display:block;font:600 13px/1.4 system-ui;color:#ffe4aa}
+#vip input:not([type=checkbox]),#vip select{display:block;color:white;background:#0b0812;border:1px solid #977340;border-radius:10px;width:100%;min-width:0;padding:10px;margin-top:4px;font:16px system-ui;height:44px}
+#vip .opt{display:flex;gap:9px;align-items:center;color:#f3ecfa;padding:6px 0;font-weight:500}
+#vip input[type=checkbox]{width:20px;height:20px;accent-color:#ffcf65;flex:none;margin:0}
+#vip small{display:block;color:#cdc0d7;font:12px/1.5 system-ui;margin-top:9px}
+#vip .vip-gold,.vip-launch{display:flex;justify-content:center;align-items:center;background:linear-gradient(120deg,#ffd87a,#ffefbd,#e4ac4a);border:0;color:#240e27;font-weight:850;border-radius:12px;text-align:center}
+#vip .vip-gold{width:100%;padding:13px;margin-top:16px}
+#vip [role=alert]{color:#ffb898;font-size:14px}
+#vip h3{margin:16px 0 4px;font-size:22px}
+.vip-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13px;font-weight:700;text-align:center}
+.vip-choices img{display:block;width:100%;aspect-ratio:9/19.5;border-radius:12px;border:1px solid #99804b;margin-bottom:5px}
+@media(max-width:470px){#vip label:has([name=full_name]),#vip label:has([name=email]){grid-column:1/-1}.vip-top{gap:9px}.vip-choices{font-size:11px}}
